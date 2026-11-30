@@ -1182,7 +1182,7 @@ void Pokedex_InitSearchResultsScreen(void){
     Pokedex_UpdateSearchResultsCursorOAM();
     // LD_A(-1);
     // LD_addr_A(wCurPartySpecies);
-    wram->wCurPartySpecies = (species_t)-1;
+    wram->wCurPartySpecies = SPECIES_NULL;
     // LD_A(SCGB_POKEDEX);
     // CALL(aPokedex_GetSGBLayout);
     Pokedex_GetSGBLayout(SCGB_POKEDEX);

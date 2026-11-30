@@ -11,5 +11,5 @@ const item_t MailItems[] = {
     BLUESKY_MAIL,
     MUSIC_MAIL,
     MIRAGE_MAIL,
-    (item_t)-1,
+    ITEM_NULL
 };

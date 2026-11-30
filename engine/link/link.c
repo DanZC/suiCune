@@ -292,7 +292,7 @@ void Gen2ToGen1LinkComms(void){
         species_t a = wram->wLinkPartySpecies[i];
         // CP_A(-1);
         // IF_Z goto done_party;
-        if(a == (species_t)-1) {
+        if(a == SPECIES_NULL) {
             wram->wOTPartySpecies[i] = a;
             break;
         }
@@ -312,7 +312,7 @@ void Gen2ToGen1LinkComms(void){
 
 // done_party:
     // LD_de_A;
-    wram->wOTPartyEnd = (species_t)-1;
+    wram->wOTPartyEnd = SPECIES_NULL;
     // LD_HL(wTimeCapsulePlayerData);
     // CALL(aLink_ConvertPartyStruct1to2);
     Link_ConvertPartyStruct1to2(wram->wTimeCapsulePartyMon);
@@ -1241,7 +1241,7 @@ void Link_PrepPartyData_Gen1(void){
         // LD_A_hli;
         // CP_A(-1);
         // IF_Z goto done_party;
-        if(gPokemon.partySpecies[i] == (species_t)-1)
+        if(gPokemon.partySpecies[i] == SPECIES_NULL)
             break;
         // LD_addr_A(wTempSpecies);
         // PUSH_HL;
@@ -1258,7 +1258,7 @@ void Link_PrepPartyData_Gen1(void){
 
 // done_party:
     // LD_de_A;
-    de[i] = (species_t)-1;
+    de[i] = SPECIES_NULL;
     // POP_DE;
     // LD_HL(1 + PARTY_LENGTH + 1);
     // ADD_HL_DE;
@@ -3602,7 +3602,7 @@ void CheckTimeCapsuleCompatibility(void){
     // LD_HL(wPartySpecies);
     // LD_B(PARTY_LENGTH);
 /// We could probably combine these loops into one loop.
-    for(uint32_t i = 0; i < PARTY_LENGTH && gPokemon.partySpecies[i] != (species_t)-1; ++i) {
+    for(uint32_t i = 0; i < PARTY_LENGTH && gPokemon.partySpecies[i] != SPECIES_NULL; ++i) {
     // loop:
         // LD_A_hli;
         // CP_A(-1);

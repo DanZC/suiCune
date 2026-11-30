@@ -66,7 +66,7 @@ MasterLoop:
     // LD_A_hl;
     // CP_A(0xff);
     // JP_Z (mEvolveAfterBattle_MasterLoop_ReturnToMap);
-    if(*species == (species_t)-1) {
+    if(*species == SPECIES_NULL) {
     // ReturnToMap:
         // POP_DE;
         // POP_BC;

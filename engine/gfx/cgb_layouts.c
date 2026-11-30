@@ -389,7 +389,7 @@ void v_CGB_Pokedex(void){
     // LD_A_addr(wCurPartySpecies);
     // CP_A(0xff);
     // IF_NZ goto is_pokemon;
-    if(wram->wCurPartySpecies == 0xff) {
+    if(wram->wCurPartySpecies == SPECIES_NULL) {
         // LD_HL(mPokedexQuestionMarkPalette);
         LoadPaletteAssetColorsToArray(palbuf, PokedexQuestionMarkPalette, 0, 4);
         // CALL(aLoadHLPaletteIntoDE);  // green question mark palette
@@ -462,7 +462,7 @@ void v_CGB_BillsPC(void){
     // LD_A_addr(wCurPartySpecies);
     // CP_A(0xff);
     // IF_NZ goto GetMonPalette;
-    if(wram->wCurPartySpecies == (species_t)-1) {
+    if(wram->wCurPartySpecies == SPECIES_NULL) {
         // LD_HL(mBillsPCOrangePalette);
         // CALL(aLoadHLPaletteIntoDE);
         LoadHLPaletteIntoDE(de, BillsPCOrangePalette);

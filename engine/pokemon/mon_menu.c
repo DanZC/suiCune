@@ -1366,7 +1366,7 @@ static void MoveScreenLoop_cycle(int dir) {
         // LD_A_hl;
         // CP_A(-1);
         // IF_Z goto cycle_left;
-        if(gPokemon.partySpecies[c] == (species_t)-1)
+        if(gPokemon.partySpecies[c] == SPECIES_NULL)
             goto cycle_left;
         // CP_A(EGG);
         // RET_NZ ;
@@ -1891,7 +1891,7 @@ void PlaceMoveScreenRightArrow(void){
     // ADD_HL_DE;
     species_t* hl = gPokemon.partySpecies + c;
 
-    while(*hl != (species_t)-1) {
+    while(*hl != SPECIES_NULL) {
     // loop:
         // LD_A_hl;
         // CP_A(-1);

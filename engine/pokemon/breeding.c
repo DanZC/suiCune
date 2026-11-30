@@ -297,7 +297,7 @@ bool DoEggStep(void){
         species_t a = *(de++);
         // CP_A(-1);
         // RET_Z ;
-        if(a == (species_t)-1)
+        if(a == SPECIES_NULL)
             return false;
         // CP_A(EGG);
         // IF_NZ goto next;
@@ -390,7 +390,7 @@ void HatchEggs(void){
     // LD_addr_A(wCurPartyMon);
     uint8_t mon = 0;
 
-    while(*de != (species_t)-1) {
+    while(*de != SPECIES_NULL) {
     // loop:
         // LD_A_de;
         // INC_DE;

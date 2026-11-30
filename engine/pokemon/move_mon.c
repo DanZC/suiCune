@@ -78,7 +78,7 @@ bool TryAddMonToParty(species_t species, uint8_t level){
     // INC_DE;
     // LD_A(-1);
     // LD_de_A;
-    partySpecies[hram.hMoveMon] = (species_t)-1;
+    partySpecies[hram.hMoveMon] = SPECIES_NULL;
 // Now let's load the OT name.
     // LD_HL(wPartyMonOTs);
     // LD_A_addr(wMonType);
@@ -541,7 +541,7 @@ bool AddTempmonToParty(void){
     // LD_hli_A;
     gPokemon.partySpecies[c-1] = wram->wCurPartySpecies;
     // LD_hl(0xff);
-    gPokemon.partySpecies[c] = (species_t)-1;
+    gPokemon.partySpecies[c] = SPECIES_NULL;
 
     // LD_HL(wPartyMon1Species);
     // LD_A_addr(wPartyCount);
@@ -1882,7 +1882,7 @@ void RemoveMonFromPartyOrBox(uint8_t param){
             *(spec++) = a;
             // INC_A;
             // IF_NZ goto loop;
-        } while(a != 0xff);
+        } while(a != SPECIES_NULL);
 
         // LD_A_addr(wCurPartyMon);
         // LD_C_A;

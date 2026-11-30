@@ -17,6 +17,7 @@
 #include "../../mobile/mobile_22.h"
 #include "../../mobile/mobile_41.h"
 #include "../../data/text/common.h"
+#include "../../util/serialize.h"
 #if FEATURE_NETWORKING
 
 //  hMGRole values
@@ -2000,18 +2001,22 @@ void StagePartyDataForMysteryGift(void){
     // LD_DE(wMysteryGiftStaging);
     uint8_t* de = wram->wMysteryGiftStaging;
     // LD_BC(sPokemonData + wPartyMons - wPokemonData);
-    struct PartyMon* bc = (struct PartyMon*)GBToRAMAddr(sPokemonData + wPartyMons - wPokemonData);
+    uint16_t addr = sPokemonData + (wPartyMons - wPokemonData);
+    uint16_t addr2 = sPokemonData + (wPartySpecies - wPokemonData);
+    struct PartyMon bc;
+    species_t hl;
     // LD_HL(sPokemonData + wPartySpecies - wPokemonData);
-    species_t* hl = (species_t*)GBToRAMAddr(sPokemonData + wPartySpecies - wPokemonData);
+    Deserialize_Species(&hl, GBToRAMAddr(addr2));
 
-    while(*hl != (species_t)-1) {
+    for(uint32_t i = 0; hl != SPECIES_NULL; ++i) {
     // loop:
+        Deserialize_PartyMon(&bc, GBToRAMAddr(addr + i * PARTYMON_STRUCT_LENGTH));
         // LD_A_hli;
         // CP_A(-1);
         // IF_Z goto party_end;
         // CP_A(EGG);
         // IF_Z goto next;
-        if(*hl != EGG) {
+        if(hl != EGG) {
             // PUSH_HL;
         // copy level
             // LD_HL(MON_LEVEL);
@@ -2019,23 +2024,23 @@ void StagePartyDataForMysteryGift(void){
             // LD_A_hl;
             // LD_de_A;
             // INC_DE;
-            *(de++) = bc->mon.level;
+            *(de++) = bc.mon.level;
         // copy species
             // LD_HL(MON_SPECIES);
             // ADD_HL_BC;
             // LD_A_hl;
             // LD_de_A;
             // INC_DE;
-            CopyBytes(de, &bc->mon.species, sizeof(bc->mon.species));
-            de += sizeof(bc->mon.species);
+            CopyBytes(de, &bc.mon.species, sizeof(bc.mon.species));
+            de += sizeof(bc.mon.species);
         // copy moves
             // LD_HL(MON_MOVES);
             // ADD_HL_BC;
             // PUSH_BC;
             // LD_BC(NUM_MOVES);
             // CALL(aCopyBytes);
-            CopyBytes(de, bc->mon.moves, sizeof(bc->mon.moves));
-            de += sizeof(bc->mon.moves);
+            CopyBytes(de, bc.mon.moves, sizeof(bc.mon.moves));
+            de += sizeof(bc.mon.moves);
             // POP_BC;
             // POP_HL;
         }
@@ -2046,16 +2051,15 @@ void StagePartyDataForMysteryGift(void){
         // ADD_HL_BC;
         // LD_B_H;
         // LD_C_L;
-        bc++;
         // POP_HL;
-        hl++;
+        Deserialize_Species(&hl, GBToRAMAddr(addr2 + i + 1));
         // goto loop;
     }
 
 // party_end:
     // LD_A(-1);
     // LD_de_A;
-    *(de++) = (species_t)-1;
+    *(de++) = SPECIES_NULL;
     // LD_A(wMysteryGiftTrainerEnd - wMysteryGiftTrainer);
     // LD_addr_A(wUnusedMysteryGiftStagedDataLength);
     // JP(mCloseSRAM);

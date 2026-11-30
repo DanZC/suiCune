@@ -12,28 +12,27 @@ static void TrainerType3(const struct TrainerParty* de);
 static void TrainerType4(const struct TrainerParty* de);
 
 void ReadTrainerParty(void){
-    PEEK("");
     // LD_A_addr(wInBattleTowerBattle);
     // BIT_A(0);
     // RET_NZ ;
     if(bit_test(wram->wInBattleTowerBattle, 0))
         return;
 
-    PEEK("not in battle tower");
+    log_debug("not in battle tower");
     // LD_A_addr(wLinkMode);
     // AND_A_A;
     // RET_NZ ;
     if(wram->wLinkMode != LINK_NULL)
         return;
 
-    PEEK("not in link battle");
+    log_debug("not in link battle");
     // LD_HL(wOTPartyCount);
     // XOR_A_A;
     // LD_hli_A;
     // DEC_A;
     // LD_hl_A;
     wram->wOTPartyCount = 0;
-    wram->wOTPartySpecies[0] = 0xff;
+    wram->wOTPartySpecies[0] = SPECIES_NULL;
 
     // LD_HL(wOTPartyMons);
     // LD_BC(PARTYMON_STRUCT_LENGTH * PARTY_LENGTH);

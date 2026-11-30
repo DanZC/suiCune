@@ -1600,7 +1600,7 @@ uint8_t FastBallMultiplier(uint8_t b){
         // INC_HL;
         // CP_A(-1);
         // IF_Z goto next;
-        while(*hl != (species_t)-1) {
+        while(*hl != SPECIES_NULL) {
             // CP_A_C;
             // IF_NZ goto next;  // for the intended effect, this should be "jr nz, .loop"
             if(*hl != c) {
@@ -1637,7 +1637,7 @@ uint8_t FastBallMultiplier(uint8_t b){
         // INC_HL;
         // CP_A(-1);
         // IF_Z goto next;
-        if(*hl == (species_t)-1) {
+        if(*hl == SPECIES_NULL) {
             mons++;
             hl = *mons;
             continue;

@@ -227,7 +227,7 @@ bool PutItemInPocket(item_quantity_pocket_s* pocket, item_t item, uint8_t count)
         // LD_A_hli;
         // CP_A(-1);
         // IF_Z goto terminator;
-        if(pocket->pocket[c].item == 0xff) {
+        if(pocket->pocket[c].item == ITEM_NULL) {
         // terminator:
             // CALL(aGetPocketCapacity);
             uint8_t capacity = GetPocketCapacity(pocket);
@@ -279,7 +279,7 @@ bool PutItemInPocket(item_quantity_pocket_s* pocket, item_t item, uint8_t count)
         item_t a = hl->item;
         // CP_A(-1);
         // IF_Z goto terminator2;
-        if(a == 0xff) {
+        if(a == ITEM_NULL) {
         // terminator2:
             // DEC_HL;
             // LD_A_addr(wCurItem);
@@ -289,7 +289,7 @@ bool PutItemInPocket(item_quantity_pocket_s* pocket, item_t item, uint8_t count)
             // LD_hli_A;
             hl->quantity = wram->wItemQuantity;
             // LD_hl(-1);
-            hl[1].item = 0xff;
+            hl[1].item = ITEM_NULL;
             // LD_H_D;
             // LD_L_E;
             // INC_hl;
@@ -372,7 +372,7 @@ bool RemoveItemFromPocket(item_quantity_pocket_s* hl, item_t item, item_t count)
             break;
         // CP_A(-1);
         // IF_Z goto nope;
-        if(hl->pocket[i].item == 0xff)
+        if(hl->pocket[i].item == ITEM_NULL)
             return false;
         // INC_HL;
         i++;

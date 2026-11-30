@@ -117,7 +117,7 @@ void ContestDropOffMons(void){
         gPokemon.bugContestSecondPartySpecies = gPokemon.partySpecies[1];
     //  ... and replacing it with the terminator byte
         // LD_hl(-1);
-        gPokemon.partySpecies[1] = (species_t)-1;
+        gPokemon.partySpecies[1] = SPECIES_NULL;
         // XOR_A_A;
         // LD_addr_A(wScriptVar);
         wram->wScriptVar = 0x0;
@@ -143,7 +143,7 @@ void ContestReturnMons(void){
     // LD_B(1);
     uint8_t b = 1;
 
-    while(*(hl++) != (species_t)-1) {
+    while(*(hl++) != SPECIES_NULL) {
     // loop:
         // LD_A_hli;
         // CP_A(-1);

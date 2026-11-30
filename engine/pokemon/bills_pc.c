@@ -164,7 +164,7 @@ static void v_DepositPKMN_RunJumptable(void) {
         PCMonInfo();
         // LD_A(0xff);
         // LD_addr_A(wCurPartySpecies);
-        wram->wCurPartySpecies = (species_t)-1;
+        wram->wCurPartySpecies = SPECIES_NULL;
         // LD_A(SCGB_BILLS_PC);
         // CALL(aBillsPC_ApplyPalettes);
         BillsPC_ApplyPalettes(SCGB_BILLS_PC);
@@ -205,7 +205,7 @@ static void v_DepositPKMN_RunJumptable(void) {
                 return;
             // CP_A(-1);
             // IF_Z goto b_button;
-            else if(a == (species_t)-1)
+            else if(a == SPECIES_NULL)
                 goto b_button;
             // LD_A(0x2);
             // LD_addr_A(wJumptableIndex);
@@ -561,7 +561,7 @@ static void v_WithdrawPKMN_RunJumptable(void){
         PCMonInfo();
         // LD_A(0xff);
         // LD_addr_A(wCurPartySpecies);
-        wram->wCurPartySpecies = (species_t)-1;
+        wram->wCurPartySpecies = SPECIES_NULL;
         // LD_A(SCGB_BILLS_PC);
         // CALL(aBillsPC_ApplyPalettes);
         BillsPC_ApplyPalettes(SCGB_BILLS_PC);
@@ -602,7 +602,7 @@ static void v_WithdrawPKMN_RunJumptable(void){
                 return;
             // CP_A(-1);
             // IF_Z goto b_button;
-            if(a == (species_t)-1)
+            if(a == SPECIES_NULL)
                 goto b_button;
             // LD_A(0x2);
             // LD_addr_A(wJumptableIndex);
@@ -965,7 +965,7 @@ static void v_MovePKMNWithoutMail_RunJumptable(void){
         PCMonInfo();
         // LD_A(0xff);
         // LD_addr_A(wCurPartySpecies);
-        wram->wCurPartySpecies = (species_t)-1;
+        wram->wCurPartySpecies = SPECIES_NULL;
         // LD_A(SCGB_BILLS_PC);
         // CALL(aBillsPC_ApplyPalettes);
         BillsPC_ApplyPalettes(SCGB_BILLS_PC);
@@ -1005,7 +1005,7 @@ static void v_MovePKMNWithoutMail_RunJumptable(void){
                 return;
             // CP_A(-1);
             // IF_Z goto b_button;
-            if(species == (species_t)-1)
+            if(species == SPECIES_NULL)
                 goto b_button;
             // LD_A(0x2);
             // LD_addr_A(wJumptableIndex);
@@ -1663,7 +1663,7 @@ void PCMonInfo(void){
     // RET_Z ;
     // CP_A(-1);
     // RET_Z ;
-    if(species == 0 || species == (species_t)-1)
+    if(species == 0 || species == SPECIES_NULL)
         return;
 
     // LD_addr_A(wTempSpecies);
@@ -1932,7 +1932,7 @@ static void BillsPC_RefreshTextboxes_PlaceNickname(const struct BillsPCMonEntry*
         return;
     // CP_A(-1);
     // IF_NZ goto get_nickname;
-    if(de->species == (species_t)-1) {
+    if(de->species == SPECIES_NULL) {
         // LD_DE(mBillsPC_RefreshTextboxes_CancelString);
         // CALL(aPlaceString);
         PlaceStringSimple(U82C(CancelString), hl);
@@ -2137,7 +2137,7 @@ void BillsPC_RefreshTextboxes(void){
 void CopyBoxmonSpecies(void){
     #define copy_box_data0 do { \
             while(1) {\
-                if(*hl == (species_t)-1 || *hl == 0)\
+                if(*hl == SPECIES_NULL || *hl == 0)\
                     break;\
                 de->species = *hl;\
                 de->boxNumber = wram->wBillsPC_LoadedBox;\
@@ -2146,12 +2146,12 @@ void CopyBoxmonSpecies(void){
                 hl++;\
                 wram->wBillsPCTempBoxCount++;\
             }\
-            de->species = (species_t)-1;\
+            de->species = SPECIES_NULL;\
             wram->wBillsPC_NumMonsInBox = wram->wBillsPCTempBoxCount + 1;\
         } while(0)
     #define copy_box_data1 do { \
             while(1) {\
-                if(*hl == (species_t)-1 || *hl == 0)\
+                if(*hl == SPECIES_NULL || *hl == 0)\
                     break;\
                 de->species = *hl;\
                 de->boxNumber = wram->wBillsPC_LoadedBox;\
@@ -2161,7 +2161,7 @@ void CopyBoxmonSpecies(void){
                 wram->wBillsPCTempBoxCount++;\
             }\
             CloseSRAM();\
-            de->species = (species_t)-1;\
+            de->species = SPECIES_NULL;\
             wram->wBillsPC_NumMonsInBox = wram->wBillsPCTempBoxCount + 1;\
         } while(0)
 // copy_box_data: MACRO

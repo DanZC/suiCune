@@ -15,7 +15,7 @@ const species_t AsleepTreeMonsNite[] = {
     EXEGGCUTE,
     LEDYBA,
     AIPOM,
-    (species_t)-1, // end
+    SPECIES_NULL, // end
 };
 
 const species_t AsleepTreeMonsDay[] = {
@@ -24,7 +24,7 @@ const species_t AsleepTreeMonsDay[] = {
     NOCTOWL,
     SPINARAK,
     HERACROSS,
-    (species_t)-1, // end
+    SPECIES_NULL, // end
 };
 
 const species_t AsleepTreeMonsMorn[] = {
@@ -33,5 +33,5 @@ const species_t AsleepTreeMonsMorn[] = {
     NOCTOWL,
     SPINARAK,
     HERACROSS,
-    (species_t)-1, // end
+    SPECIES_NULL, // end
 };

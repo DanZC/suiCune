@@ -623,7 +623,6 @@ static void BattleBGEffect_CycleBGPals_Inverted(struct BattleBGEffect* bc) {
 }
 
 static void BattleBGEffect_HideMon(struct BattleBGEffect* bc) {
-    PEEK("");
     // SET_PC(aBattleBGEffect_HideMon);
     // CALL(aBattleBGEffects_AnonJumptable);
     // uint8_t index = gb_read(REG_BC + BG_EFFECT_STRUCT_JT_INDEX);
@@ -690,7 +689,6 @@ static void BattleBGEffect_HideMon(struct BattleBGEffect* bc) {
 }
 
 static void BattleBGEffect_ShowMon(struct BattleBGEffect* bc) {
-    PEEK("");
     static const uint8_t PlayerData[] = {
         0, 0x31, 0,
         (uint8_t)-1,
@@ -847,7 +845,6 @@ static void BattleBGEffect_BattlerObj_1Row(struct BattleBGEffect* bc) {
 }
 
 static void BattleBGEffect_BattlerObj_2Row(struct BattleBGEffect* bc) {
-    PEEK("");
     // SET_PC(aBattleBGEffect_BattlerObj_2Row);
     // CALL(aBattleBGEffects_AnonJumptable);
     // uint8_t index = gb_read(REG_BC + BG_EFFECT_STRUCT_JT_INDEX);

@@ -10,7 +10,7 @@ void HealParty(void){
     wram->wCurPartyMon = 0;
     // LD_HL(wPartySpecies);
 
-    for(size_t i = 0; i < 6 && gPokemon.partySpecies[i] != (species_t)-1; i++) {
+    for(size_t i = 0; i < 6 && gPokemon.partySpecies[i] != SPECIES_NULL; i++) {
     // loop:
         // LD_A_hli;
         // CP_A(-1);

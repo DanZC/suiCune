@@ -1044,7 +1044,7 @@ void Printer_PrintBoxListSegment(tile_t* hl, uint8_t c){
         // CP_A(0xff);
         // JP_Z (mPrinter_PrintBoxListSegment_finish);
         log_debug("species = %d vs %d vs %d\n", *boxSpecies, boxSpecies[1], boxSpecies[-1]);
-        if(*boxSpecies == (species_t)-1)
+        if(*boxSpecies == SPECIES_NULL)
             break;
         // LD_addr_A(wNamedObjectIndex);
         // LD_addr_A(wCurPartySpecies);

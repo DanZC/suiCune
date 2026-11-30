@@ -16,6 +16,6 @@ const item_t TimeCapsule_CatchRateItems[] = {
     ITEM_C3,    BERRY,
     ITEM_DC,    BERRY,
     ITEM_FA,    BERRY,
-    (item_t)-1, BERRY,
+    ITEM_NULL,  BERRY,
     0 // end
 };

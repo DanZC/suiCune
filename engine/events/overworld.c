@@ -174,7 +174,7 @@ bool CheckPartyMove(move_t d){
         // IF_Z goto no;
         // CP_A(-1);
         // IF_Z goto no;
-        if(gPokemon.partySpecies[e] == 0 || gPokemon.partySpecies[e] == 0xff)
+        if(gPokemon.partySpecies[e] == 0 || gPokemon.partySpecies[e] == SPECIES_NULL)
             return false;
         // CP_A(EGG);
         // IF_Z goto next;

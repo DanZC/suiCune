@@ -60,13 +60,13 @@ void CatchTutorial(void){
             wram->wDudeItems[1] = 1;
             // INC_HL;
             // LD_hl(-1);
-            wram->wDudeItems[2] = 0xff;
+            wram->wDudeItems[2] = ITEM_NULL;
             // LD_HL(wDudeNumKeyItems);
             // LD_hl(0);
             wram->wDudeNumKeyItems = 0;
             // INC_HL;
             // LD_hl(-1);
-            wram->wDudeKeyItems[0] = 0xff;
+            wram->wDudeKeyItems[0] = ITEM_NULL;
             // LD_HL(wDudeNumBalls);
             // LD_A(1);
             // LD_hli_A;
@@ -77,7 +77,7 @@ void CatchTutorial(void){
             // LD_hli_A;
             wram->wDudeBalls[1] = 5;
             // LD_hl(-1);
-            wram->wDudeBalls[2] = 0xff;
+            wram->wDudeBalls[2] = ITEM_NULL;
             // RET;
 
             // XOR_A_A;

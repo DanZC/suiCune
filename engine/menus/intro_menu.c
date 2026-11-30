@@ -264,7 +264,7 @@ static void v_ResetWRAM_InitMonList(uint8_t* hl, species_t* sp){
     *hl = 0;
     // DEC_A;
     // LD_hl_A;
-    *sp = (species_t)-1;
+    *sp = SPECIES_NULL;
     // RET;
 }
 

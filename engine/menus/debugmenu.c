@@ -1065,12 +1065,12 @@ void DebugMenu_TradeTest(void) {
     U82CA(wram->wOTPlayerName, "OTHER@");
     gPokemon.partyCount = 1;
     gPokemon.partySpecies[0] = TEDDIURSA;
-    gPokemon.partySpecies[1] = (species_t)-1;
+    gPokemon.partySpecies[1] = SPECIES_NULL;
     gPokemon.partyMon[0].mon.species = TEDDIURSA;
     U82CA(gPokemon.partyMonNickname[0], "KODA@");
     wram->wOTPartyCount = 1;
     wram->wOTPartySpecies[0] = MEOWTH;
-    wram->wOTPartySpecies[1] = (species_t)-1;
+    wram->wOTPartySpecies[1] = SPECIES_NULL;
     wram->wOTPartyMon[0].mon.species = MEOWTH;
     U82CA(wram->wOTPartyMonNickname[0], "MORGANA@");
     LinkComms_LoadPleaseWaitTextboxBorderGFX();

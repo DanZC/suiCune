@@ -466,7 +466,7 @@ static bool v_HallOfFamePC_DisplayMonAndStrings(uint8_t counter){
     // LD_A_hl;
     // CP_A(-1);
     // IF_NZ goto okay;
-    if(mon->species == (species_t)-1) {
+    if(mon->species == SPECIES_NULL) {
     // fail:
         // SCF;
         // RET;

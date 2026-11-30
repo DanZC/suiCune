@@ -17,7 +17,7 @@ static const move_t BulbasaurEggMoves[] = {
     SAFEGUARD,
     RAZOR_WIND,
     PETAL_DANCE,
-    (move_t)-1, // end
+    MOVE_NULL, // end
 };
 
 static const move_t CharmanderEggMoves[] = {
@@ -27,7 +27,7 @@ static const move_t CharmanderEggMoves[] = {
     BITE,
     OUTRAGE,
     BEAT_UP,
-    (move_t)-1, // end
+    MOVE_NULL, // end
 };
 
 static const move_t SquirtleEggMoves[] = {
@@ -37,14 +37,14 @@ static const move_t SquirtleEggMoves[] = {
     CONFUSION,
     FORESIGHT,
     FLAIL,
-    (move_t)-1, // end
+    MOVE_NULL, // end
 };
 
 static const move_t PidgeyEggMoves[] = {
     PURSUIT,
     FAINT_ATTACK,
     FORESIGHT,
-    (move_t)-1, // end
+    MOVE_NULL, // end
 };
 
 static const move_t RattataEggMoves[] = {
@@ -54,7 +54,7 @@ static const move_t RattataEggMoves[] = {
     BITE,
     COUNTER,
     REVERSAL,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t SpearowEggMoves[] = {
@@ -63,7 +63,7 @@ static const move_t SpearowEggMoves[] = {
     SCARY_FACE,
     QUICK_ATTACK,
     TRI_ATTACK,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t EkansEggMoves[] = {
@@ -72,7 +72,7 @@ static const move_t EkansEggMoves[] = {
     SPITE,
     BEAT_UP,
     CRUNCH,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t SandshrewEggMoves[] = {
@@ -81,7 +81,7 @@ static const move_t SandshrewEggMoves[] = {
     COUNTER,
     RAPID_SPIN,
     METAL_CLAW,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t NidoranFEggMoves[] = {
@@ -92,7 +92,7 @@ static const move_t NidoranFEggMoves[] = {
     CHARM,
     COUNTER,
     BEAT_UP,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t NidoranMEggMoves[] = {
@@ -103,7 +103,7 @@ static const move_t NidoranMEggMoves[] = {
     AMNESIA,
     COUNTER,
     BEAT_UP,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t VulpixEggMoves[] = {
@@ -112,7 +112,7 @@ static const move_t VulpixEggMoves[] = {
     FLAIL,
     SPITE,
     DISABLE,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t ZubatEggMoves[] = {
@@ -121,7 +121,7 @@ static const move_t ZubatEggMoves[] = {
     FAINT_ATTACK,
     GUST,
     WHIRLWIND,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t OddishEggMoves[] = {
@@ -129,7 +129,7 @@ static const move_t OddishEggMoves[] = {
     RAZOR_LEAF,
     FLAIL,
     SYNTHESIS,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t ParasEggMoves[] = {
@@ -140,14 +140,14 @@ static const move_t ParasEggMoves[] = {
     FLAIL,
     LIGHT_SCREEN,
     PURSUIT,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t VenonatEggMoves[] = {
     BATON_PASS,
     SCREECH,
     GIGA_DRAIN,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t DiglettEggMoves[] = {
@@ -156,7 +156,7 @@ static const move_t DiglettEggMoves[] = {
     ANCIENTPOWER,
     PURSUIT,
     BEAT_UP,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t MeowthEggMoves[] = {
@@ -164,7 +164,7 @@ static const move_t MeowthEggMoves[] = {
     CHARM,
     HYPNOSIS,
     AMNESIA,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t PsyduckEggMoves[] = {
@@ -176,7 +176,7 @@ static const move_t PsyduckEggMoves[] = {
     FUTURE_SIGHT,
     PSYCHIC_M,
     CROSS_CHOP,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t MankeyEggMoves[] = {
@@ -186,7 +186,7 @@ static const move_t MankeyEggMoves[] = {
     COUNTER,
     REVERSAL,
     BEAT_UP,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t GrowlitheEggMoves[] = {
@@ -195,7 +195,7 @@ static const move_t GrowlitheEggMoves[] = {
     CRUNCH,
     THRASH,
     FIRE_SPIN,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t PoliwagEggMoves[] = {
@@ -204,14 +204,14 @@ static const move_t PoliwagEggMoves[] = {
     BUBBLEBEAM,
     HAZE,
     MIND_READER,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t AbraEggMoves[] = {
     LIGHT_SCREEN,
     ENCORE,
     BARRIER,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t MachopEggMoves[] = {
@@ -219,7 +219,7 @@ static const move_t MachopEggMoves[] = {
     MEDITATE,
     ROLLING_KICK,
     ENCORE,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t BellsproutEggMoves[] = {
@@ -228,7 +228,7 @@ static const move_t BellsproutEggMoves[] = {
     REFLECT,
     SYNTHESIS,
     LEECH_LIFE,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t TentacoolEggMoves[] = {
@@ -237,13 +237,13 @@ static const move_t TentacoolEggMoves[] = {
     RAPID_SPIN,
     HAZE,
     SAFEGUARD,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t GeodudeEggMoves[] = {
     MEGA_PUNCH,
     ROCK_SLIDE,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t PonytaEggMoves[] = {
@@ -253,7 +253,7 @@ static const move_t PonytaEggMoves[] = {
     HYPNOSIS,
     CHARM,
     QUICK_ATTACK,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t SlowpokeEggMoves[] = {
@@ -261,7 +261,7 @@ static const move_t SlowpokeEggMoves[] = {
     BELLY_DRUM,
     FUTURE_SIGHT,
     STOMP,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t FarfetchDEggMoves[] = {
@@ -270,7 +270,7 @@ static const move_t FarfetchDEggMoves[] = {
     GUST,
     QUICK_ATTACK,
     FLAIL,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t DoduoEggMoves[] = {
@@ -279,7 +279,7 @@ static const move_t DoduoEggMoves[] = {
     HAZE,
     FAINT_ATTACK,
     FLAIL,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t SeelEggMoves[] = {
@@ -289,14 +289,14 @@ static const move_t SeelEggMoves[] = {
     PECK,
     SLAM,
     ENCORE,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t GrimerEggMoves[] = {
     HAZE,
     MEAN_LOOK,
     LICK,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t ShellderEggMoves[] = {
@@ -305,26 +305,26 @@ static const move_t ShellderEggMoves[] = {
     BARRIER,
     RAPID_SPIN,
     SCREECH,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t GastlyEggMoves[] = {
     PSYWAVE,
     PERISH_SONG,
     HAZE,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t OnixEggMoves[] = {
     ROCK_SLIDE,
     FLAIL,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t DrowzeeEggMoves[] = {
     LIGHT_SCREEN,
     BARRIER,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t KrabbyEggMoves[] = {
@@ -333,7 +333,7 @@ static const move_t KrabbyEggMoves[] = {
     AMNESIA,
     FLAIL,
     SLAM,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t ExeggcuteEggMoves[] = {
@@ -342,7 +342,7 @@ static const move_t ExeggcuteEggMoves[] = {
     REFLECT,
     MEGA_DRAIN,
     ANCIENTPOWER,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t CuboneEggMoves[] = {
@@ -353,14 +353,14 @@ static const move_t CuboneEggMoves[] = {
     SKULL_BASH,
     PERISH_SONG,
     SWORDS_DANCE,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t LickitungEggMoves[] = {
     BELLY_DRUM,
     MAGNITUDE,
     BODY_SLAM,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t KoffingEggMoves[] = {
@@ -369,7 +369,7 @@ static const move_t KoffingEggMoves[] = {
     PSYBEAM,
     DESTINY_BOND,
     PAIN_SPLIT,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t RhyhornEggMoves[] = {
@@ -380,14 +380,14 @@ static const move_t RhyhornEggMoves[] = {
     PURSUIT,
     COUNTER,
     MAGNITUDE,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t ChanseyEggMoves[] = {
     PRESENT,
     METRONOME,
     HEAL_BELL,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t TangelaEggMoves[] = {
@@ -396,7 +396,7 @@ static const move_t TangelaEggMoves[] = {
     MEGA_DRAIN,
     REFLECT,
     AMNESIA,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t KangaskhanEggMoves[] = {
@@ -405,7 +405,7 @@ static const move_t KangaskhanEggMoves[] = {
     FOCUS_ENERGY,
     SAFEGUARD,
     DISABLE,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t HorseaEggMoves[] = {
@@ -415,21 +415,21 @@ static const move_t HorseaEggMoves[] = {
     DISABLE,
     SPLASH,
     DRAGON_RAGE,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t GoldeenEggMoves[] = {
     PSYBEAM,
     HAZE,
     HYDRO_PUMP,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t MrMimeEggMoves[] = {
     FUTURE_SIGHT,
     HYPNOSIS,
     MIMIC,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t ScytherEggMoves[] = {
@@ -439,25 +439,25 @@ static const move_t ScytherEggMoves[] = {
     RAZOR_WIND,
     REVERSAL,
     LIGHT_SCREEN,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t PinsirEggMoves[] = {
     FURY_ATTACK,
     FLAIL,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t LaprasEggMoves[] = {
     AURORA_BEAM,
     FORESIGHT,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t EeveeEggMoves[] = {
     FLAIL,
     CHARM,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t OmanyteEggMoves[] = {
@@ -466,7 +466,7 @@ static const move_t OmanyteEggMoves[] = {
     SLAM,
     SUPERSONIC,
     HAZE,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t KabutoEggMoves[] = {
@@ -475,19 +475,19 @@ static const move_t KabutoEggMoves[] = {
     RAPID_SPIN,
     DIG,
     FLAIL,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t AerodactylEggMoves[] = {
     WHIRLWIND,
     PURSUIT,
     FORESIGHT,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t SnorlaxEggMoves[] = {
     LICK,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t DratiniEggMoves[] = {
@@ -495,7 +495,7 @@ static const move_t DratiniEggMoves[] = {
     MIST,
     HAZE,
     SUPERSONIC,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t ChikoritaEggMoves[] = {
@@ -505,7 +505,7 @@ static const move_t ChikoritaEggMoves[] = {
     ANCIENTPOWER,
     FLAIL,
     SWORDS_DANCE,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t CyndaquilEggMoves[] = {
@@ -515,7 +515,7 @@ static const move_t CyndaquilEggMoves[] = {
     THRASH,
     FORESIGHT,
     SUBMISSION,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t TotodileEggMoves[] = {
@@ -525,7 +525,7 @@ static const move_t TotodileEggMoves[] = {
     ANCIENTPOWER,
     RAZOR_WIND,
     ROCK_SLIDE,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t SentretEggMoves[] = {
@@ -534,7 +534,7 @@ static const move_t SentretEggMoves[] = {
     SLASH,
     FOCUS_ENERGY,
     REVERSAL,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t HoothootEggMoves[] = {
@@ -544,14 +544,14 @@ static const move_t HoothootEggMoves[] = {
     WING_ATTACK,
     WHIRLWIND,
     SKY_ATTACK,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t LedybaEggMoves[] = {
     PSYBEAM,
     BIDE,
     LIGHT_SCREEN,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t SpinarakEggMoves[] = {
@@ -560,14 +560,14 @@ static const move_t SpinarakEggMoves[] = {
     SONICBOOM,
     BATON_PASS,
     PURSUIT,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t ChinchouEggMoves[] = {
     FLAIL,
     SUPERSONIC,
     SCREECH,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t PichuEggMoves[] = {
@@ -576,7 +576,7 @@ static const move_t PichuEggMoves[] = {
     PRESENT,
     ENCORE,
     DOUBLESLAP,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t CleffaEggMoves[] = {
@@ -586,14 +586,14 @@ static const move_t CleffaEggMoves[] = {
     BELLY_DRUM,
     SPLASH,
     MIMIC,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t IgglybuffEggMoves[] = {
     PERISH_SONG,
     PRESENT,
     FAINT_ATTACK,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t TogepiEggMoves[] = {
@@ -602,7 +602,7 @@ static const move_t TogepiEggMoves[] = {
     PECK,
     FORESIGHT,
     FUTURE_SIGHT,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t NatuEggMoves[] = {
@@ -611,7 +611,7 @@ static const move_t NatuEggMoves[] = {
     QUICK_ATTACK,
     FAINT_ATTACK,
     STEEL_WING,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t MareepEggMoves[] = {
@@ -621,7 +621,7 @@ static const move_t MareepEggMoves[] = {
     SAFEGUARD,
     SCREECH,
     REFLECT,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t MarillEggMoves[] = {
@@ -633,12 +633,12 @@ static const move_t MarillEggMoves[] = {
     PERISH_SONG,
     SUPERSONIC,
     FORESIGHT,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t SudowoodoEggMoves[] = {
     SELFDESTRUCT,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t HoppipEggMoves[] = {
@@ -649,7 +649,7 @@ static const move_t HoppipEggMoves[] = {
     REFLECT,
     AMNESIA,
     PAY_DAY,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t AipomEggMoves[] = {
@@ -661,21 +661,21 @@ static const move_t AipomEggMoves[] = {
     SLAM,
     DOUBLESLAP,
     BEAT_UP,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t YanmaEggMoves[] = {
     WHIRLWIND,
     REVERSAL,
     LEECH_LIFE,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t WooperEggMoves[] = {
     BODY_SLAM,
     ANCIENTPOWER,
     SAFEGUARD,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t MurkrowEggMoves[] = {
@@ -685,13 +685,13 @@ static const move_t MurkrowEggMoves[] = {
     MIRROR_MOVE,
     WING_ATTACK,
     SKY_ATTACK,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t MisdreavusEggMoves[] = {
     SCREECH,
     DESTINY_BOND,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t GirafarigEggMoves[] = {
@@ -700,7 +700,7 @@ static const move_t GirafarigEggMoves[] = {
     FORESIGHT,
     FUTURE_SIGHT,
     BEAT_UP,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t PinecoEggMoves[] = {
@@ -708,7 +708,7 @@ static const move_t PinecoEggMoves[] = {
     PIN_MISSILE,
     FLAIL,
     SWIFT,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t DunsparceEggMoves[] = {
@@ -717,7 +717,7 @@ static const move_t DunsparceEggMoves[] = {
     ROCK_SLIDE,
     BITE,
     RAGE,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t GligarEggMoves[] = {
@@ -725,7 +725,7 @@ static const move_t GligarEggMoves[] = {
     WING_ATTACK,
     RAZOR_WIND,
     COUNTER,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t SnubbullEggMoves[] = {
@@ -737,7 +737,7 @@ static const move_t SnubbullEggMoves[] = {
     HEAL_BELL,
     LICK,
     LEER,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t QwilfishEggMoves[] = {
@@ -745,19 +745,19 @@ static const move_t QwilfishEggMoves[] = {
     HAZE,
     BUBBLEBEAM,
     SUPERSONIC,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t ShuckleEggMoves[] = {
     SWEET_SCENT,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t HeracrossEggMoves[] = {
     HARDEN,
     BIDE,
     FLAIL,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t SneaselEggMoves[] = {
@@ -766,7 +766,7 @@ static const move_t SneaselEggMoves[] = {
     FORESIGHT,
     REFLECT,
     BITE,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t TeddiursaEggMoves[] = {
@@ -776,12 +776,12 @@ static const move_t TeddiursaEggMoves[] = {
     FOCUS_ENERGY,
     COUNTER,
     METAL_CLAW,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t SlugmaEggMoves[] = {
     ACID_ARMOR,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t SwinubEggMoves[] = {
@@ -790,7 +790,7 @@ static const move_t SwinubEggMoves[] = {
     BODY_SLAM,
     ROCK_SLIDE,
     ANCIENTPOWER,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t CorsolaEggMoves[] = {
@@ -799,7 +799,7 @@ static const move_t CorsolaEggMoves[] = {
     SCREECH,
     MIST,
     AMNESIA,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t RemoraidEggMoves[] = {
@@ -808,7 +808,7 @@ static const move_t RemoraidEggMoves[] = {
     SUPERSONIC,
     HAZE,
     SCREECH,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t DelibirdEggMoves[] = {
@@ -817,7 +817,7 @@ static const move_t DelibirdEggMoves[] = {
     FUTURE_SIGHT,
     SPLASH,
     RAPID_SPIN,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t MantineEggMoves[] = {
@@ -825,7 +825,7 @@ static const move_t MantineEggMoves[] = {
     HYDRO_PUMP,
     HAZE,
     SLAM,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t SkarmoryEggMoves[] = {
@@ -833,7 +833,7 @@ static const move_t SkarmoryEggMoves[] = {
     PURSUIT,
     WHIRLWIND,
     SKY_ATTACK,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t HoundourEggMoves[] = {
@@ -844,7 +844,7 @@ static const move_t HoundourEggMoves[] = {
     SPITE,
     REVERSAL,
     BEAT_UP,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t PhanpyEggMoves[] = {
@@ -852,7 +852,7 @@ static const move_t PhanpyEggMoves[] = {
     BODY_SLAM,
     ANCIENTPOWER,
     WATER_GUN,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t StantlerEggMoves[] = {
@@ -861,7 +861,7 @@ static const move_t StantlerEggMoves[] = {
     DISABLE,
     LIGHT_SCREEN,
     BITE,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t TyrogueEggMoves[] = {
@@ -869,12 +869,12 @@ static const move_t TyrogueEggMoves[] = {
     HI_JUMP_KICK,
     MACH_PUNCH,
     MIND_READER,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t SmoochumEggMoves[] = {
     MEDITATE,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t ElekidEggMoves[] = {
@@ -883,7 +883,7 @@ static const move_t ElekidEggMoves[] = {
     ROLLING_KICK,
     MEDITATE,
     CROSS_CHOP,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t MagbyEggMoves[] = {
@@ -892,14 +892,14 @@ static const move_t MagbyEggMoves[] = {
     BARRIER,
     SCREECH,
     CROSS_CHOP,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t MiltankEggMoves[] = {
     PRESENT,
     REVERSAL,
     SEISMIC_TOSS,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t LarvitarEggMoves[] = {
@@ -908,11 +908,11 @@ static const move_t LarvitarEggMoves[] = {
     OUTRAGE,
     FOCUS_ENERGY,
     ANCIENTPOWER,
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 static const move_t NoEggMoves[] = {
-	(move_t)-1, // end
+	MOVE_NULL, // end
 };
 
 const move_t* EggMovePointers[] = {

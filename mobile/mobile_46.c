@@ -11704,7 +11704,7 @@ void AddMobileMonToParty(const species_t* species, const struct PartyMon* mobile
     // INC_BC;
     // LD_A(-1);
     // LD_bc_A;
-    bc[1] = (species_t)-1;
+    bc[1] = SPECIES_NULL;
 
     // LD_HL(wPartyMon1Species);
     // LD_BC(PARTYMON_STRUCT_LENGTH);

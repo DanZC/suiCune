@@ -139,7 +139,7 @@ void CheckPartyFullAfterContest(void){
     wram->wCurSpecies = gPokemon.contestMon.mon.species;
     // LD_A(-1);
     // LD_hl_A;
-    gPokemon.partySpecies[i+1] = (species_t)-1;
+    gPokemon.partySpecies[i+1] = SPECIES_NULL;
     // LD_HL(wPartyMon1Species);
     // LD_A_addr(wPartyCount);
     // DEC_A;
