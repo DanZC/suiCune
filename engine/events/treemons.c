@@ -7,9 +7,9 @@
 #include "../../mobile/mobile_41.h"
 
 static u8_flag_s GetTreeMonSet(const struct TreeMonMap table[], size_t table_size);
-static const uint8_t* GetTreeMons(uint8_t a);
-static bool GetTreeMon(const uint8_t* hl);
-static bool SelectTreeMon(const uint8_t* hl);
+static const struct TreeMonSet* GetTreeMons(uint8_t a);
+static bool GetTreeMon(const struct TreeMonSet* hl);
+static bool SelectTreeMon(const struct TreeMon hl[], size_t size);
 static bool NoTreeMon(void);
 static uint8_t GetTreeScore(void);
 
@@ -34,7 +34,7 @@ void TreeMonEncounter(void){
 
     // CALL(aGetTreeMons);
     // IF_NC goto no_battle;
-    const uint8_t* hl = GetTreeMons(res.a);
+    const struct TreeMonSet* hl = GetTreeMons(res.a);
     if(hl == NULL) {
         wram->wScriptVar = FALSE;
         return;
@@ -79,7 +79,7 @@ void RockMonEncounter(void){
 
     // CALL(aGetTreeMons);
     // IF_NC goto no_battle;
-    const uint8_t* hl = GetTreeMons(res.a);
+    const struct TreeMonSet* hl = GetTreeMons(res.a);
     if(hl == NULL) {
         return;
     }
@@ -95,7 +95,7 @@ void RockMonEncounter(void){
 
     // CALL(aSelectTreeMon);
     // IF_NC goto no_battle;
-    if(!SelectTreeMon(hl))
+    if(!SelectTreeMon(hl->common, hl->common_size))
         return;
 
     // RET;
@@ -159,7 +159,7 @@ static u8_flag_s GetTreeMonSet(const struct TreeMonMap table[], size_t table_siz
 
 //  Return the address of TreeMon table a in hl.
 //  Return nc if table a doesn't exist.
-static const uint8_t* GetTreeMons(uint8_t a){
+static const struct TreeMonSet* GetTreeMons(uint8_t a){
     // CP_A(NUM_TREEMON_SETS);
     // IF_NC goto quit;
 
@@ -186,11 +186,11 @@ static const uint8_t* GetTreeMons(uint8_t a){
 // quit:
     // XOR_A_A;
     // RET;
-    return TreeMons[a];
+    return &TreeMons[a];
 // INCLUDE "data/wild/treemons.asm"
 }
 
-static bool GetTreeMon(const uint8_t* hl){
+static bool GetTreeMon(const struct TreeMonSet* hl){
     // PUSH_HL;
     // CALL(aGetTreeScore);
     // POP_HL;
@@ -212,7 +212,7 @@ static bool GetTreeMon(const uint8_t* hl){
         if(RandomRange(10))
             return NoTreeMon();
         // JR(mSelectTreeMon);
-        return SelectTreeMon(hl);
+        return SelectTreeMon(hl->common, hl->common_size);
 
     case TREEMON_SCORE_GOOD:
     // good:
@@ -224,7 +224,7 @@ static bool GetTreeMon(const uint8_t* hl){
         if(RandomRange(10) >= 5)
             return NoTreeMon();
         // JR(mSelectTreeMon);
-        return SelectTreeMon(hl);
+        return SelectTreeMon(hl->common, hl->common_size);
 
     case TREEMON_SCORE_RARE:
     // rare:
@@ -237,27 +237,25 @@ static bool GetTreeMon(const uint8_t* hl){
             return NoTreeMon();
         // goto skip;
 
-        while(*(hl++) != 0xff)
-        {
         // skip:
             // LD_A_hli;
             // CP_A(-1);
             // IF_NZ goto skip;
-        }
         // CALL(aSelectTreeMon);
-        return SelectTreeMon(hl);
+        return SelectTreeMon(hl->rare, hl->rare_size);
         // RET;
     }
     return false;
 }
 
 //  Read a TreeMons table and pick one monster at random.
-static bool SelectTreeMon(const uint8_t* hl){
+static bool SelectTreeMon(const struct TreeMon hl[], size_t size){
     // LD_A(100);
     // CALL(aRandomRange);
     uint8_t a = RandomRange(100);
 
-    while(a >= *hl) {
+    size_t i = 0;
+    for(; i < size && a >= hl[i].chance; ++i) {
     // loop:
         // SUB_A_hl;
         // IF_C goto ok;
@@ -265,7 +263,6 @@ static bool SelectTreeMon(const uint8_t* hl){
         // INC_HL;
         // INC_HL;
         // goto loop;
-        hl += 3;
     }
 
 
@@ -273,16 +270,16 @@ static bool SelectTreeMon(const uint8_t* hl){
     // LD_A_hli;
     // CP_A(-1);
     // JR_Z (mNoTreeMon);
-    if(*hl == 0xff) {
+    if(i >= size || hl[i].chance == 0 || hl[i].chance == 0xff) {
         return NoTreeMon();
     }
 
     // LD_A_hli;
     // LD_addr_A(wTempWildMonSpecies);
-    wram->wTempWildMonSpecies = hl[1];
+    wram->wTempWildMonSpecies = hl[i].species;
     // LD_A_hl;
     // LD_addr_A(wCurPartyLevel);
-    wram->wCurPartyLevel = hl[2];
+    wram->wCurPartyLevel = hl[i].level;
     // SCF;
     // RET;
     return true;
