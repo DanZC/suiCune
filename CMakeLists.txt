@@ -1045,6 +1045,7 @@ add_executable(${PROJECT_NAME}
   util/printer.c
   util/record.c
   util/rtc.c
+  util/rumble.c
   util/scripting.c
   util/serialize.c
   util/socket.c

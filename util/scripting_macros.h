@@ -182,6 +182,9 @@
 #define credits                     SCRIPT_EVCMD(Script_credits)
 #define wait(_n)                    SCRIPT_EVCMD(Script_wait, _n)
 #define checksave                   SCRIPT_EVCMD(Script_checksave)
+#define checkrumble                 SCRIPT_EVCMD(Script_checkrumble)
+#define startrumble(_n)             SCRIPT_EVCMD(Script_startrumble, _n)
+#define stoprumble                  SCRIPT_EVCMD(Script_stoprumble)
 #define s_ret                       SCRIPT_RET
 
 #define jumpstd2(_std)              SCRIPT_EVCMD(Script_jumpstd, _std)

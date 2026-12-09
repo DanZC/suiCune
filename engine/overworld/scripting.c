@@ -54,6 +54,7 @@
 #include "../phone/phone.h"
 #include "../gfx/dma_transfer.h"
 #include "../../mobile/mobile_41.h"
+#include "../../util/rumble.h"
 #include "../../charmap.h"
 #include <assert.h>
 
@@ -1789,6 +1790,7 @@ const uint8_t EarthquakeMovement[] = {
 bool Script_earthquake_script(script_s* s) {
     SCRIPT_BEGIN
     applymovement(PLAYER, wram_ptr(wEarthquakeMovementDataBuffer))
+    stoprumble
     s_end
     SCRIPT_END
 }
@@ -1808,6 +1810,7 @@ void Script_earthquake(script_s* s, uint8_t amt){
     // LD_B(BANK(aScript_earthquake_script));
     // LD_DE(mScript_earthquake_script);
     // JP(mScriptCall);
+    StartRumble(0xffff * amt / 80, 0);
     Script_CallScript(s, Script_earthquake_script);
 
 // script:
@@ -3609,6 +3612,21 @@ void Script_checksave(script_s* s){
     // LD_addr_A(wScriptVar);
     wram->wScriptVar = CheckSave();
     // RET;
+}
+
+void Script_startrumble(script_s* s, uint16_t intensity){
+    (void)s;
+    StartRumble(intensity, 0);
+}
+
+void Script_checkrumble(script_s* s){
+    (void)s;
+    wram->wScriptVar = (HasRumble() && RumbleEnabled())? TRUE: FALSE;
+}
+
+void Script_stoprumble(script_s* s){
+    (void)s;
+    StopRumble();
 }
 
 void Script_checkver_duplicate(void){

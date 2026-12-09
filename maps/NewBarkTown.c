@@ -189,7 +189,9 @@ bool NewBarkTownSilverScript(script_s* s) {
     turnobject(NEWBARKTOWN_SILVER, DOWN)
     pause(5)
     playsound(SFX_TACKLE)
+    startrumble(0x7fff)
     applymovement(PLAYER, NewBarkTown_SilverShovesYouOutMovement)
+    stoprumble
     applymovement(NEWBARKTOWN_SILVER, NewBarkTown_SilverReturnsToTheShadowsMovement)
     s_end
     SCRIPT_END

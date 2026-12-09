@@ -216,6 +216,9 @@ void ReturnFromCredits(script_s* s);
 void Script_wait(script_s* s, uint8_t a);
 void Script_checksave(script_s* s);
 void Script_checkver_duplicate(void);
+void Script_startrumble(script_s* s, uint16_t intensity);
+void Script_checkrumble(script_s* s);
+void Script_stoprumble(script_s* s);
 //#include "data/items/pocket_names.h"
 
 extern Script_fn_t gDeferredScriptAddr;
