@@ -12,6 +12,7 @@
 #include "../../home/audio.h"
 #include "../../home/tilemap.h"
 #include "../../engine/gfx/sprites.h"
+#include "../../util/rumble.h"
 
 // Additional waiting to better sync music with scene.
 #define TRANSITION_WAIT_FRAMES 60
@@ -936,6 +937,7 @@ static void IntroScene8(void){
         // LD_DE(SFX_INTRO_SUICUNE_3);
         // CALL(aPlaySFX);
         PlaySFX(SFX_INTRO_SUICUNE_3);
+        StartRumble(0x7fff, 0);
     }
     // IF_NC goto animate_suicune;
     if(ctr >= 0x40) {
@@ -948,6 +950,7 @@ static void IntroScene8(void){
             // LD_DE(SFX_INTRO_SUICUNE_2);
             // CALL(aPlaySFX);
             PlaySFX(SFX_INTRO_SUICUNE_2);
+            StopRumble();
             // FARCALL(aDeinitializeAllSprites);
             DeinitializeAllSprites();
             // CALL(aNextIntroScene);
@@ -1381,6 +1384,7 @@ static void IntroScene14(void){
         // LD_DE(SFX_INTRO_SUICUNE_4);
         // CALL(aPlaySFX);
         PlaySFX(SFX_INTRO_SUICUNE_4);
+        StartRumble(0x7fff, 250);
     }
     // IF_NC goto run_after_jump;
     if(ctr >= 0x60) {

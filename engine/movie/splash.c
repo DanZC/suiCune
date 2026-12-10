@@ -14,6 +14,7 @@
 #include "gbc_only.h"
 #include "../../gfx/misc.h"
 #include "../../home/sine.h"
+#include "../../util/rumble.h"
 #include "../../charmap.h"
 
  // "gfx/splash/ditto_fade.pal";
@@ -389,6 +390,7 @@ void GameFreakLogo_Bounce(struct SpriteAnim* bc){
         // LD_DE(SFX_DITTO_POP_UP);
         // CALL(aPlaySFX);
         PlaySFX(SFX_DITTO_POP_UP);
+        StartRumble(0x7fff, 100);
         // RET;
         return;
     }
@@ -435,6 +437,7 @@ void GameFreakLogo_Bounce(struct SpriteAnim* bc){
     // LD_DE(SFX_DITTO_BOUNCE);
     // CALL(aPlaySFX);
     PlaySFX(SFX_DITTO_BOUNCE);
+    StartRumble(0x7fff, 100);
     // RET;
 }
 
