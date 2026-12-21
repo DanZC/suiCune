@@ -214,7 +214,7 @@ victory:
     // LD_A_addr(wBattleResult);
     // AND_A(0xf0);
     // LD_addr_A(wBattleResult);  // WIN
-    wram->wBattleResult = (wram->wBattleResult & 0xf0) | WIN;
+    gMisc.battleResult = (gMisc.battleResult & 0xf0) | WIN;
     // RET;
     return;
 
@@ -223,7 +223,7 @@ defeat:
     // AND_A(0xf0);
     // ADD_A(LOSE);
     // LD_addr_A(wBattleResult);
-    wram->wBattleResult = (wram->wBattleResult & 0xf0) | LOSE;
+    gMisc.battleResult = (gMisc.battleResult & 0xf0) | LOSE;
     // RET;
     return;
 
@@ -232,7 +232,7 @@ drawn:
     // AND_A(0xf0);
     // ADD_A(DRAW);
     // LD_addr_A(wBattleResult);
-    wram->wBattleResult = (wram->wBattleResult & 0xf0) | DRAW;
+    gMisc.battleResult = (gMisc.battleResult & 0xf0) | DRAW;
     // RET;
     return;
 }

@@ -7353,7 +7353,7 @@ void SetBattleDraw(void){
     // AND_A(BATTLERESULT_BITMASK);
     // OR_A(DRAW);
     // LD_addr_A(wBattleResult);
-    wram->wBattleResult = (wram->wBattleResult & BATTLERESULT_BITMASK) | DRAW;
+    gMisc.battleResult = (gMisc.battleResult & BATTLERESULT_BITMASK) | DRAW;
     // RET;
 }
 

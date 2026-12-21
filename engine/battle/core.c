@@ -376,7 +376,7 @@ void WildFled_EnemyFled_LinkBattleCanceled(void){
     // AND_A(BATTLERESULT_BITMASK);
     // ADD_A(DRAW);
     // LD_addr_A(wBattleResult);
-    wram->wBattleResult = (wram->wBattleResult & BATTLERESULT_BITMASK) + DRAW;
+    gMisc.battleResult = (gMisc.battleResult & BATTLERESULT_BITMASK) + DRAW;
     // LD_A_addr(wLinkMode);
     // AND_A_A;
     // LD_HL(mBattleText_WildFled);
@@ -388,7 +388,7 @@ void WildFled_EnemyFled_LinkBattleCanceled(void){
         // LD_A_addr(wBattleResult);
         // AND_A(BATTLERESULT_BITMASK);
         // LD_addr_A(wBattleResult);  // WIN
-        wram->wBattleResult = (wram->wBattleResult & BATTLERESULT_BITMASK) + WIN;
+        gMisc.battleResult = (gMisc.battleResult & BATTLERESULT_BITMASK) + WIN;
         // LD_HL(mBattleText_EnemyFled);
         // CALL(aCheckMobileBattleError);
         // IF_NC goto print_text;
@@ -1101,7 +1101,7 @@ static bool CheckContestBattleOver(void){
     // AND_A(BATTLERESULT_BITMASK);
     // ADD_A(DRAW);
     // LD_addr_A(wBattleResult);
-    wram->wBattleResult = (wram->wBattleResult & BATTLERESULT_BITMASK) + DRAW;
+    gMisc.battleResult = (gMisc.battleResult & BATTLERESULT_BITMASK) | DRAW;
     // SCF;
     // RET;
     return true;
@@ -3476,7 +3476,7 @@ void UpdateBattleStateAndExperienceAfterEnemyFaint(void){
     // LD_A_addr(wBattleResult);
     // AND_A(BATTLERESULT_BITMASK);
     // LD_addr_A(wBattleResult);  // WIN
-    wram->wBattleResult = (wram->wBattleResult & BATTLERESULT_BITMASK) + WIN;
+    gMisc.battleResult = (gMisc.battleResult & BATTLERESULT_BITMASK) | WIN;
     // CALL(aIsAnyMonHoldingExpShare);
     uint8_t d = IsAnyMonHoldingExpShare();
     // IF_Z goto skip_exp;
@@ -4276,7 +4276,7 @@ static void UpdateFaintedPlayerMon(void){
     // AND_A(BATTLERESULT_BITMASK);
     // ADD_A(LOSE);
     // LD_addr_A(wBattleResult);
-    wram->wBattleResult = (wram->wBattleResult & BATTLERESULT_BITMASK) + LOSE;
+    gMisc.battleResult = (gMisc.battleResult & BATTLERESULT_BITMASK) | LOSE;
     // LD_A_addr(wWhichMonFaintedFirst);
     // AND_A_A;
     // RET_Z ;
@@ -4726,7 +4726,7 @@ static void LostBattle(void){
             // AND_A(BATTLERESULT_BITMASK);
             // ADD_A(DRAW);
             // LD_addr_A(wBattleResult);
-            wram->wBattleResult = (wram->wBattleResult & BATTLERESULT_BITMASK) | DRAW;
+            gMisc.battleResult = (gMisc.battleResult & BATTLERESULT_BITMASK) | DRAW;
             // goto text;
             StdBattleTextbox(TiedAgainstText);
         }
@@ -5905,7 +5905,7 @@ static bool TryToRunAwayFromBattle_can_escape(void) {
     // AND_A(BATTLERESULT_BITMASK);
     // ADD_A_B;
     // LD_addr_A(wBattleResult);
-    wram->wBattleResult = (wram->wBattleResult & BATTLERESULT_BITMASK) + result;
+    gMisc.battleResult = (gMisc.battleResult & BATTLERESULT_BITMASK) | result;
     // CALL(aStopDangerSound);
     StopDangerSound();
     // PUSH_DE;
@@ -7789,7 +7789,7 @@ BattleMenu_begin:
                     // LD_A_addr(wBattleResult);
                     // AND_A(BATTLERESULT_BITMASK);
                     // LD_addr_A(wBattleResult);  // WIN
-                    wram->wBattleResult &= BATTLERESULT_BITMASK;
+                    gMisc.battleResult &= BATTLERESULT_BITMASK;
                     // CALL(aClearWindowData);
                     ClearWindowData();
                     // CALL(aSetPalettes);
@@ -12698,7 +12698,7 @@ static void ExitBattle_HandleEndOfBattle(void){
     // LD_A_addr(wBattleResult);
     // AND_A(0xf);
     // RET_NZ ;
-    if((wram->wBattleResult & 0xf) != WIN)
+    if((gMisc.battleResult & 0xf) != WIN)
         return;
     // CALL(aCheckPayDay);
     CheckPayDay();
@@ -12893,7 +12893,7 @@ void DisplayLinkBattleResult(void){
     // AND_A(0xf);
     // CP_A(LOSE);
     // IF_C goto win;  // WIN
-    if((wram->wBattleResult & 0xf) == WIN) {
+    if((gMisc.battleResult & 0xf) == WIN) {
     // win:
         // FARCALL(aStubbedTrainerRankings_ColosseumWins);
         StubbedTrainerRankings_ColosseumWins();
@@ -12902,7 +12902,7 @@ void DisplayLinkBattleResult(void){
         PlaceStringSimple(U82C(YouWin), coord(6, 8, wram->wTilemap));
     }
     // IF_Z goto lose;  // LOSE
-    else if((wram->wBattleResult & 0xf) == LOSE) {
+    else if((gMisc.battleResult & 0xf) == LOSE) {
     // lose:
         // FARCALL(aStubbedTrainerRankings_ColosseumLosses);
         StubbedTrainerRankings_ColosseumLosses();
@@ -13178,7 +13178,7 @@ static void BattleEnd_HandleRoamMons(void){
         // LD_A_addr(wBattleResult);
         // AND_A(0xf);
         // IF_Z goto caught_or_defeated_roam_mon;  // WIN
-        if((wram->wBattleResult & 0xf) == WIN) {
+        if((gMisc.battleResult & 0xf) == WIN) {
         // caught_or_defeated_roam_mon:
             // CALL(aGetRoamMonHP);
             // LD_hl(0);
@@ -13339,7 +13339,7 @@ static void AddLastLinkBattleToLinkRecord_StoreResult(uint8_t* hl){
     uint16_t bc;
     // LD_A_addr(wBattleResult);
     // AND_A(0xf);
-    uint8_t result = wram->wBattleResult & 0xf;
+    uint8_t result = gMisc.battleResult & 0xf;
     // CP_A(LOSE);
     // LD_BC((sLinkBattleRecord1Wins - sLinkBattleRecord1) + 1);
     // IF_C goto okay;  // WIN

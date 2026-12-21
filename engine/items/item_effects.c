@@ -982,7 +982,7 @@ void PokeBallEffect(void){
             if(wram->wBattleType == BATTLETYPE_CELEBI) {
                 // LD_HL(wBattleResult);
                 // SET_hl(BATTLERESULT_CAUGHT_CELEBI);
-                bit_set(wram->wBattleResult, BATTLERESULT_CAUGHT_CELEBI);
+                bit_set(gMisc.battleResult, BATTLERESULT_CAUGHT_CELEBI);
             }
 
         // not_celebi:
@@ -1083,7 +1083,7 @@ void PokeBallEffect(void){
                 if(gb_read(sBoxCount) == MONS_PER_BOX) {
                     // LD_HL(wBattleResult);
                     // SET_hl(BATTLERESULT_BOX_FULL);
-                    bit_set(wram->wBattleResult, BATTLERESULT_BOX_FULL);
+                    bit_set(gMisc.battleResult, BATTLERESULT_BOX_FULL);
                 }
 
             // BoxNotFullYet:
@@ -3233,7 +3233,7 @@ void PokeDollEffect(void){
     // AND_A(BATTLERESULT_BITMASK);
     // OR_A(DRAW);
     // LD_addr_A(wBattleResult);
-    wram->wBattleResult = (wram->wBattleResult & BATTLERESULT_BITMASK) | DRAW;
+    gMisc.battleResult = (gMisc.battleResult & BATTLERESULT_BITMASK) | DRAW;
     // JP(mUseItemText);
     return UseItemText();
 }

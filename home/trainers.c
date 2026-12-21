@@ -372,7 +372,7 @@ void PrintWinLossText(void){
     // AND_A(0xf);  // WIN?
     // IF_Z goto ok;
     // LD_HL(wLossTextPointer);
-    const struct TextCmd* textPtr = ((wram->wBattleResult & 0xf) == 0)? gWinTextPointer: gLossTextPointer;
+    const struct TextCmd* textPtr = ((gMisc.battleResult & 0xf) == WIN)? gWinTextPointer: gLossTextPointer;
 
 
 // ok:

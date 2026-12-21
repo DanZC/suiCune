@@ -160,7 +160,7 @@ void Function170c06(void){
     // AND_A_A;  // WIN?
     // IF_NZ goto asm_170c15;
     // INC_hl;
-    if(wram->wBattleResult == WIN)
+    if(gMisc.battleResult == WIN)
         hl[0]++;
 
 // asm_170c15:

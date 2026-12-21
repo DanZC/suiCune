@@ -2413,6 +2413,10 @@ struct Misc {
     xchar_t stringBuffer3[STRING_BUFFER_LENGTH];
     xchar_t stringBuffer4[STRING_BUFFER_LENGTH];
     xchar_t stringBuffer5[STRING_BUFFER_LENGTH];
+    // WIN, LOSE, or DRAW
+    // bit 6: caught celebi
+    // bit 7: box full
+    uint8_t battleResult;
 };
 
 struct BattleStatus {

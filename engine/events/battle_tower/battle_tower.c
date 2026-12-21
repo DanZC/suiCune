@@ -434,7 +434,7 @@ void RunBattleTowerTrainer(void){
     HealParty();
     // LD_A_addr(wBattleResult);
     // LD_addr_A(wScriptVar);
-    wram->wScriptVar = wram->wBattleResult;
+    wram->wScriptVar = gMisc.battleResult;
     // AND_A_A;  // WIN?
     // IF_NZ goto lost;
     if(wram->wScriptVar == WIN) {

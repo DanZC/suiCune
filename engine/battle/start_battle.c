@@ -250,7 +250,7 @@ void ClearBattleRAM(void){
     // LD_addr_A(wBattlePlayerAction);
     // LD_addr_A(wBattleResult);
     wram->wBattlePlayerAction = 0;
-    wram->wBattleResult = 0;
+    gMisc.battleResult = 0;
 
     // LD_HL(wPartyMenuCursor);
     // LD_hli_A;

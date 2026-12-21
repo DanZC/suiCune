@@ -427,7 +427,7 @@ void CheckCaughtCelebi(void){
     // LD_A_addr(wBattleResult);
     // BIT_A(BATTLERESULT_CAUGHT_CELEBI);
     // IF_Z goto false_;
-    if(bit_test(wram->wBattleResult, BATTLERESULT_CAUGHT_CELEBI)) {
+    if(bit_test(gMisc.battleResult, BATTLERESULT_CAUGHT_CELEBI)) {
         // LD_A(TRUE);
         // LD_addr_A(wScriptVar);
         // goto done;

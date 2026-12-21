@@ -1888,7 +1888,7 @@ void Script_startbattle(script_s* s){
     // LD_A_addr(wBattleResult);
     // AND_A(~BATTLERESULT_BITMASK);
     // LD_addr_A(wScriptVar);
-    wram->wScriptVar = wram->wBattleResult & ~BATTLERESULT_BITMASK;
+    wram->wScriptVar = gMisc.battleResult & ~BATTLERESULT_BITMASK;
     // RET;
 }
 
@@ -1915,7 +1915,7 @@ void Script_reloadmapafterbattle(script_s* s){
     // AND_A(~BATTLERESULT_BITMASK);
     // CP_A(LOSE);
     // IF_NZ goto notblackedout;
-    if((wram->wBattleResult & ~BATTLERESULT_BITMASK) == LOSE) {
+    if((gMisc.battleResult & ~BATTLERESULT_BITMASK) == LOSE) {
         // LD_B(BANK(aScript_BattleWhiteout));
         // LD_HL(mScript_BattleWhiteout);
         // JP(mScriptJump);
@@ -1935,7 +1935,7 @@ void Script_reloadmapafterbattle(script_s* s){
         // LD_A_addr(wBattleResult);
         // BIT_A(BATTLERESULT_BOX_FULL);
         // IF_Z goto done;
-        if(bit_test(wram->wBattleResult, BATTLERESULT_BOX_FULL)) {
+        if(bit_test(gMisc.battleResult, BATTLERESULT_BOX_FULL)) {
             // LD_B(BANK(aScript_SpecialBillCall));
             // LD_DE(mScript_SpecialBillCall);
             // FARCALL(aLoadScriptBDE);

@@ -216,5 +216,5 @@ static uint8_t* VarAction_BattleResult(void) {
     // LD_A_addr(wBattleResult);
     // AND_A(~BATTLERESULT_BITMASK);
     // JP(mv_GetVarAction_loadstringbuffer2);
-    return VarAction_loadstringbuffer2(wram->wBattleResult & ~BATTLERESULT_BITMASK);
+    return VarAction_loadstringbuffer2(gMisc.battleResult & ~BATTLERESULT_BITMASK);
 }
