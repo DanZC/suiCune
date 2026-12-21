@@ -127,7 +127,7 @@
 #define gettrainername(b,c,a)       SCRIPT_EVCMD(Script_gettrainername, b, c, a)
 #define gettrainerclassname(b,c)    SCRIPT_EVCMD(Script_gettrainerclassname, b, c)
 #define getmoney(_b, _act)          SCRIPT_EVCMD(Script_getmoney, _b, _act)
-#define getcoins(_num)              SCRIPT_EVCMD(Script_getcouns, _num)
+#define getcoins(_num)              SCRIPT_EVCMD(Script_getcoins, _num)
 #define getnum(_num)                SCRIPT_EVCMD(Script_getnum, _num)
 #define getstring(_b, _str)         SCRIPT_EVCMD(Script_getstring, _b, _str)
 #define givepokemail(_mail)         SCRIPT_EVCMD(Script_givepokemail, _mail)
