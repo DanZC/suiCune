@@ -763,7 +763,7 @@ void CardFlip_InitTilemap(void){
     // LD_BC((12 << 8) | 11);
     // CALL(aCardFlip_CopyToBox);
     CardFlip_CopyToBox(coord(9, 0, wram->wTilemap), tm.ptr, 12, 11);
-    FreeAsset(tm);
+    FreeAsset(&tm);
     // hlcoord(0, 12, wTilemap);
     // LD_BC((4 << 8) | 18);
     // CALL(aTextbox);

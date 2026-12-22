@@ -2118,7 +2118,7 @@ void DrawPocketName(uint8_t pocket){
         // DEC_C;
         // IF_NZ goto row;
     } while(--c != 0);
-    FreeAsset(a);
+    FreeAsset(&a);
     // RET;
 }
 

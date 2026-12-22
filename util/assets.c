@@ -151,8 +151,15 @@ void LoadAssetIfNotLoaded(asset_s* asset, const char* filename) {
 }
 
 // Just a wrapper for free() which makes intent more clear.
-void FreeAsset(asset_s asset) {
-    free(asset.ptr);
+void FreeAsset(asset_s* asset) {
+    free(asset->ptr);
+    *asset = (asset_s){NULL, 0};
+}
+
+// Checks if an asset is loaded, and frees it if loaded.
+void FreeAssetIfLoaded(asset_s* asset) {
+    if(IsAssetValid(*asset))
+        FreeAsset(asset);
 }
 
 bool WriteAsset(const char* filename, const void* buffer, size_t buf_size) {
@@ -316,23 +323,31 @@ static void CopyPNG2bppColorTileToGB(uint8_t* dest, const uint8_t* src, int stri
     }
 }
 
+void* LoadPixelsFromPNGFile(const char* filename, int* x, int* y, int* n) {
+    asset_s a = LoadAsset(filename);
+    // printf("Loaded asset %s (%lld bytes)\n", filename, a.size);
+    if(!a.ptr) {
+        return NULL;
+    }
+    uint8_t* pixels = stbi_load_from_memory(a.ptr, (int)a.size, x, y, n, 0);
+    if(!pixels) {
+        log_err("Load error on image %s. Reason: %s\n", filename, stbi_failure_reason());
+        return NULL;
+    }
+    // printf("%d-channel %dx%d image\n", n, x, y);
+    FreeAsset(&a);
+    return pixels;
+}
+
 // Loads a 1bpp PNG asset from an archive, converts it to GB pixel format,
 // and writes the result to dest, assumedly a vram destination.
 void LoadPNG1bppAssetToVRAM(void* dest, const char* filename) {
     uint8_t* d = dest;
-    asset_s a = LoadAsset(filename);
-    // printf("Loaded asset %s (%lld bytes)\n", filename, a.size);
-    if(!a.ptr) {
-        exit(-1);
-    }
     int x, y, n;
-    uint8_t* pix = stbi_load_from_memory(a.ptr, (int)a.size, &x, &y, &n, 0);
-    if(!pix) {
-        log_err("Load error on image %s. Reason: %s\n", filename, stbi_failure_reason());
-        exit(-1);
-    }
-    // printf("%d-channel %dx%d image\n", n, x, y);
-    FreeAsset(a);
+    uint8_t* pix = LoadPixelsFromPNGFile(filename, &x, &y, &n);
+    if(!pix)
+        exit(1);
+
     int numTiles = (y / 8) * (x / 8);
     int tilesPerRow = (x / 8);
     log_info("%d tiles to write.\n", numTiles);
@@ -358,19 +373,11 @@ void LoadPNG1bppAssetToVRAM(void* dest, const char* filename) {
 // and writes the result to dest, assumedly a vram destination.
 void LoadPNG2bppAssetToVRAM(void* dest, const char* filename) {
     uint8_t* d = dest;
-    asset_s a = LoadAsset(filename);
-    // printf("Loaded asset %s (%lld bytes)\n", filename, a.size);
-    if(!a.ptr) {
-        exit(-1);
-    }
     int x, y, n;
-    uint8_t* pix = stbi_load_from_memory(a.ptr, (int)a.size, &x, &y, &n, 0);
-    if(!pix) {
-        log_err("Load error on image %s. Reason: %s\n", filename, stbi_failure_reason());
-        exit(-1);
-    }
-    // printf("2bpp %d-channel %dx%d image (%s)\n", n, x, y, filename);
-    FreeAsset(a);
+    uint8_t* pix = LoadPixelsFromPNGFile(filename, &x, &y, &n);
+    if(!pix)
+        exit(1);
+
     int numTiles = (y / 8) * (x / 8);
     int tilesPerRow = (x / 8);
     // printf("%d tiles to write.\n", numTiles);
@@ -397,19 +404,11 @@ void LoadPNG2bppAssetToVRAM(void* dest, const char* filename) {
 // Tiles are loaded by column instead of by row.
 void LoadPNG2bppAssetToVRAMByColumn(void* dest, const char* filename) {
     uint8_t* d = dest;
-    asset_s a = LoadAsset(filename);
-    // printf("Loaded asset %s (%lld bytes)\n", filename, a.size);
-    if(!a.ptr) {
-        exit(-1);
-    }
     int x, y, n;
-    uint8_t* pix = stbi_load_from_memory(a.ptr, (int)a.size, &x, &y, &n, 0);
-    if(!pix) {
-        log_err("Load error on image %s. Reason: %s\n", filename, stbi_failure_reason());
-        exit(-1);
-    }
-    // printf("2bpp %d-channel %dx%d image (%s)\n", n, x, y, filename);
-    FreeAsset(a);
+    uint8_t* pix = LoadPixelsFromPNGFile(filename, &x, &y, &n);
+    if(!pix)
+        exit(1);
+
     int numTiles = (y / 8) * (x / 8);
     int tilesPerColumn = (y / 8);
     // printf("%d tiles to write.\n", numTiles);
@@ -435,19 +434,11 @@ void LoadPNG2bppAssetToVRAMByColumn(void* dest, const char* filename) {
 // and writes the result to dest, assumedly a vram destination.
 void LoadPNG1bppAssetSectionToVRAM(void* dest, const char* filename, int start_tile, int tile_count) {
     uint8_t* d = dest;
-    asset_s a = LoadAsset(filename);
-    // printf("Loaded asset %s (%lld bytes)\n", filename, a.size);
-    if(!a.ptr) {
-        exit(-1);
-    }
     int x, y, n;
-    uint8_t* pix = stbi_load_from_memory(a.ptr, (int)a.size, &x, &y, &n, 0);
-    if(!pix) {
-        log_err("Load error on image %s. Reason: %s\n", filename, stbi_failure_reason());
-        exit(-1);
-    }
-    // printf("1bpp %d-channel %dx%d image (%s)\n", n, x, y, filename);
-    FreeAsset(a);
+    uint8_t* pix = LoadPixelsFromPNGFile(filename, &x, &y, &n);
+    if(!pix)
+        exit(1);
+
     int numTiles = (((y / 8) * (x / 8)) - start_tile > tile_count)? tile_count: ((y / 8) * (x / 8)) - start_tile;
     int tilesPerRow = (x / 8);
     // printf("%d tiles to write.\n", numTiles);
@@ -473,19 +464,11 @@ void LoadPNG1bppAssetSectionToVRAM(void* dest, const char* filename, int start_t
 // and writes the result to dest, assumedly a vram destination. Skips any empty tiles.
 void LoadPNG1bppAssetSectionToVRAM_SkipEmptyTiles(void* dest, const char* filename, int start_tile, int tile_count) {
     uint8_t* d = dest;
-    asset_s a = LoadAsset(filename);
-    // printf("Loaded asset %s (%lld bytes)\n", filename, a.size);
-    if(!a.ptr) {
-        exit(-1);
-    }
     int x, y, n;
-    uint8_t* pix = stbi_load_from_memory(a.ptr, (int)a.size, &x, &y, &n, 0);
-    if(!pix) {
-        log_err("Load error on image %s. Reason: %s\n", filename, stbi_failure_reason());
-        exit(-1);
-    }
-    // printf("2bpp %d-channel %dx%d image (%s)\n", n, x, y, filename);
-    FreeAsset(a);
+    uint8_t* pix = LoadPixelsFromPNGFile(filename, &x, &y, &n);
+    if(!pix)
+        exit(1);
+
     int numTiles = (((y / 8) * (x / 8)) - start_tile > tile_count)? tile_count: ((y / 8) * (x / 8)) - start_tile;
     int tilesPerRow = (x / 8);
     // printf("%d tiles to write.\n", numTiles);
@@ -514,19 +497,11 @@ void LoadPNG1bppAssetSectionToVRAM_SkipEmptyTiles(void* dest, const char* filena
 // and writes the result to dest, assumedly a vram destination.
 void LoadPNG2bppAssetSectionToVRAM(void* dest, const char* filename, int start_tile, int tile_count) {
     uint8_t* d = dest;
-    asset_s a = LoadAsset(filename);
-    // printf("Loaded asset %s (%lld bytes)\n", filename, a.size);
-    if(!a.ptr) {
-        exit(-1);
-    }
     int x, y, n;
-    uint8_t* pix = stbi_load_from_memory(a.ptr, (int)a.size, &x, &y, &n, 0);
-    if(!pix) {
-        log_err("Load error on image %s. Reason: %s\n", filename, stbi_failure_reason());
-        exit(-1);
-    }
-    // printf("2bpp %d-channel %dx%d image (%s)\n", n, x, y, filename);
-    FreeAsset(a);
+    uint8_t* pix = LoadPixelsFromPNGFile(filename, &x, &y, &n);
+    if(!pix)
+        exit(1);
+
     int numTiles = (((y / 8) * (x / 8)) - start_tile > tile_count)? tile_count: ((y / 8) * (x / 8)) - start_tile;
     int tilesPerRow = (x / 8);
     // printf("%d tiles to write.\n", numTiles);
@@ -552,19 +527,11 @@ void LoadPNG2bppAssetSectionToVRAM(void* dest, const char* filename, int start_t
 // and writes the result to dest, assumedly a vram destination. Skips any empty tiles.
 void LoadPNG2bppAssetSectionToVRAM_SkipEmptyTiles(void* dest, const char* filename, int start_tile, int tile_count) {
     uint8_t* d = dest;
-    asset_s a = LoadAsset(filename);
-    // printf("Loaded asset %s (%lld bytes)\n", filename, a.size);
-    if(!a.ptr) {
-        exit(-1);
-    }
     int x, y, n;
-    uint8_t* pix = stbi_load_from_memory(a.ptr, (int)a.size, &x, &y, &n, 0);
-    if(!pix) {
-        log_err("Load error on image %s. Reason: %s\n", filename, stbi_failure_reason());
-        exit(-1);
-    }
-    // printf("2bpp %d-channel %dx%d image (%s)\n", n, x, y, filename);
-    FreeAsset(a);
+    uint8_t* pix = LoadPixelsFromPNGFile(filename, &x, &y, &n);
+    if(!pix)
+        exit(1);
+
     int numTiles = (((y / 8) * (x / 8)) - start_tile > tile_count)? tile_count: ((y / 8) * (x / 8)) - start_tile;
     int tilesPerRow = (x / 8);
     // printf("%d tiles to write.\n", numTiles);
@@ -590,18 +557,10 @@ void LoadPNG2bppAssetSectionToVRAM_SkipEmptyTiles(void* dest, const char* filena
 }
 
 void LoadDimensionsFromPNG(const char* filename, int* w, int* h) {
-    asset_s a = LoadAsset(filename);
-    // printf("Loaded asset %s (%lld bytes)\n", filename, a.size);
-    if(!a.ptr) {
-        exit(-1);
-    }
     int n;
-    uint8_t* pix = stbi_load_from_memory(a.ptr, (int)a.size, w, h, &n, 0);
-    if(!pix) {
-        log_err("Load error on image %s. Reason: %s\n", filename, stbi_failure_reason());
-        exit(-1);
-    }
-    FreeAsset(a);
+    uint8_t* pix = LoadPixelsFromPNGFile(filename, w, h, &n);
+    if(!pix)
+        exit(1);
     stbi_image_free(pix);
     return;
 }
@@ -657,7 +616,7 @@ void LoadPaletteAssetToBuffer(void* dest, size_t dest_size, const char* filename
 
     ParsePalFromText(d, dest_size, text, 0, pal_count * NUM_PAL_COLORS);
 
-    FreeAsset(a);
+    FreeAsset(&a);
 }
 
 void LoadPaletteAssetColorsToBuffer(void* dest, size_t dest_size, const char* filename, size_t color_idx, size_t color_count) {
@@ -672,26 +631,17 @@ void LoadPaletteAssetColorsToBuffer(void* dest, size_t dest_size, const char* fi
     // log_debug("Loading %lld colors from palette file (%s)\n", color_count, filename);
     ParsePalFromText(d, dest_size, text, color_idx, color_count);
 
-    FreeAsset(a);
+    FreeAsset(&a);
 }
 
 // Loads a 2bpp PNG asset from an archive, extracts the color palette from it,
 // and writes the result to dest.
 void ExtractPaletteFromPNGAssetToBuffer(void* dest, const char* filename) {
     uint16_t* d = dest;
-    asset_s a = LoadAsset(filename);
-    // printf("Loaded asset %s (%lld bytes)\n", filename, a.size);
-    if(!a.ptr) {
-        exit(-1);
-    }
     int x, y, n;
-    uint8_t* pix = stbi_load_from_memory(a.ptr, (int)a.size, &x, &y, &n, 0);
-    if(!pix) {
-        log_err("Load error on image %s. Reason: %s\n", filename, stbi_failure_reason());
-        exit(-1);
-    }
-    // printf("Extracting colors from %d-channel %dx%d image (%s)\n", n, x, y, filename);
-    FreeAsset(a);
+    uint8_t* pix = LoadPixelsFromPNGFile(filename, &x, &y, &n);
+    if(!pix)
+        exit(1);
 
     // Hack to make palette conversion work.
     const uint8_t* palette = (uint8_t*)&stbi_g_png_palette[0];
@@ -768,22 +718,4 @@ asset_s LoadAssetSegmentsToBuffer(void* buffer, size_t buf_size, const char* fil
 
 void* Load2bppBinaryAssetToBuffer(void* buffer, size_t buf_size, const char* filename, size_t start, size_t count) {
     return LoadAssetSegmentsToBuffer(buffer, buf_size, filename, LEN_2BPP_TILE, start, count).ptr;
-}
-
-void* LoadPixelsFromPNG(const char* filename, int* w, int* h) {
-    asset_s a = LoadAsset(filename);
-    // printf("Loaded asset %s (%lld bytes)\n", filename, a.size);
-    if(!a.ptr) {
-        return NULL;
-    }
-    int n;
-    uint8_t* pix = stbi_load_from_memory(a.ptr, (int)a.size, w, h, &n, 0);
-    if(!pix) {
-        FreeAsset(a);
-        log_err("Load error on image %s. Reason: %s\n", filename, stbi_failure_reason());
-        return NULL;
-    }
-    // printf("2bpp %d-channel %dx%d image (%s)\n", n, x, y, filename);
-    FreeAsset(a);
-    return pix;
 }

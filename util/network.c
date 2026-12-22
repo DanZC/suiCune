@@ -1849,7 +1849,7 @@ void LoadMobileServerConfig(struct server_config* srv, struct mobile_config* cfg
 
     json_value_t* root = json_parse(a.ptr, a.size);
     if(!root) {
-        FreeAsset(a);
+        FreeAsset(&a);
         return;
     }
 
@@ -1966,7 +1966,7 @@ void LoadMobileServerConfig(struct server_config* srv, struct mobile_config* cfg
 
 end:
     free(root);
-    FreeAsset(a);
+    FreeAsset(&a);
     return;
 }
 

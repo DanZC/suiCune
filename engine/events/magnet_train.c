@@ -351,7 +351,7 @@ static void DrawMagnetTrain(void){
     // LD_C(SCREEN_WIDTH);
     // CALL(aDrawMagnetTrain_FillLine);
     DrawMagnetTrain_FillLine(bgcoord(0, 9, vram->vBGMap0), tilemap + (3 * SCREEN_WIDTH), SCREEN_WIDTH);
-    FreeAsset(tilemapAsset);
+    FreeAsset(&tilemapAsset);
     // RET;
 }
 
@@ -369,16 +369,12 @@ const tile_t* GetMagnetTrainBGTiles(void){
     // LD_D_hl;
     // POP_HL;
     // RET;
-    if(MagnetTrainBGTilesAsset.ptr == NULL)
-        MagnetTrainBGTilesAsset = LoadAsset(MagnetTrainBGTiles);
+    LoadAssetIfNotLoaded(&MagnetTrainBGTilesAsset, MagnetTrainBGTiles);
     return (const tile_t*)MagnetTrainBGTilesAsset.ptr;
 }
 
 void FreeMagnetTrainBGTiles(void) {
-    if(MagnetTrainBGTilesAsset.ptr != NULL) {
-        FreeAsset(MagnetTrainBGTilesAsset);
-        MagnetTrainBGTilesAsset.ptr = NULL;
-    }
+    FreeAssetIfLoaded(&MagnetTrainBGTilesAsset);
 }
 
 //  2x18 tilemap, repeated in vertical strips for the background.

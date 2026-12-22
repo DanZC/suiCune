@@ -1154,7 +1154,7 @@ void Function17d48d(void){
         // DEC_A;
         // IF_NZ goto asm_17d4a4;
     } while(--a != 0);
-    FreeAsset(map);
+    FreeAsset(&map);
     // LD_A_addr(wBGMapBuffer);
     // LD_L_A;
     // LD_A_addr(wcd21);

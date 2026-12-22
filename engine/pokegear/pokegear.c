@@ -2042,7 +2042,7 @@ static void Pokegear_LoadTilemapRLE(const char* path){
         } while(--repeat != 0);
     }
 
-    FreeAsset(a);
+    FreeAsset(&a);
 }
 
 const txt_cmd_s PokegearAskWhoCallText[] = {
@@ -3995,13 +3995,13 @@ static void TownMapBGUpdate(uint16_t hl){
 static void FillJohtoMap(void){
     asset_s a = LoadAsset(JohtoMap);
     FillTownMap(a.ptr);
-    FreeAsset(a);
+    FreeAsset(&a);
 }
 
 static void FillKantoMap(void){
     asset_s a = LoadAsset(KantoMap);
     FillTownMap(a.ptr);
-    FreeAsset(a);
+    FreeAsset(&a);
 }
 
 static void FillTownMap(const uint8_t* map){

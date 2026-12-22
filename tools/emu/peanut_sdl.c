@@ -3633,8 +3633,9 @@ int main(int argc, char* argv[]) {
     // Sets the icon for the window. This does not need to be done on Windows due to embedded icon file.
 #if !defined(_WIN32)
     {
-        int w, h;
-        uint8_t* pixels = LoadPixelsFromPNG("icon.png", &w, &h);
+        int w, h, n;
+        uint8_t* pixels = LoadPixelsFromPNGFile("icon.png", &w, &h, &n);
+        (void)n;
         if(pixels) {
             SDL_Surface* surf = SDL_CreateRGBSurfaceFrom(pixels, w, h, 32, w*4, 0x0000000ff, 0x0000ff00, 0x00ff0000, 0xff000000);
             if(surf) {

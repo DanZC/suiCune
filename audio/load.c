@@ -20,8 +20,7 @@ static_assert(lengthof(SoundDataPaths) == NUM_AUDIO_BANKS, "");
 
 void LoadAudioData(void) {
     for(uint32_t i = 0; i < lengthof(SoundDataPaths); ++i) {
-        if(SoundDataBuffers[i].ptr)
-            FreeAsset(SoundDataBuffers[i]);
+        FreeAssetIfLoaded(&SoundDataBuffers[i]);
         SoundDataBuffers[i] = LoadAsset(SoundDataPaths[i]);
     }
 }

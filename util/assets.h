@@ -10,8 +10,10 @@ asset_s LoadAsset(const char* filename);
 asset_s LoadAssetToBuffer(void* buffer, size_t buf_size, const char* filename);
 asset_s LoadAssetSegmentsToBuffer(void* buffer, size_t buf_size, const char* filename, size_t segment_size, size_t start, size_t count);
 asset_s LoadTextAsset(const char* filename);
+void LoadAssetIfNotLoaded(asset_s* asset, const char* filename);
 bool IsAssetValid(asset_s asset);
-void FreeAsset(asset_s asset);
+void FreeAsset(asset_s *asset);
+void FreeAssetIfLoaded(asset_s* asset);
 bool WriteAsset(const char* filename, const void* buffer, size_t buf_size);
 
 void LoadPNG1bppAssetToVRAM(void* dest, const char* filename);
@@ -33,4 +35,4 @@ void ExtractPaletteFromPNGAssetToBuffer(void* dest, const char* filename);
 
 void* Load2bppBinaryAssetToBuffer(void* buffer, size_t buf_size, const char* filename, size_t start, size_t count);
 
-void* LoadPixelsFromPNG(const char* filename, int* w, int* h);
+void* LoadPixelsFromPNGFile(const char* filename, int* x, int* y, int* n);

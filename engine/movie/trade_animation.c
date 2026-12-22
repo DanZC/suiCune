@@ -903,7 +903,7 @@ void TradeAnim_CopyTradeGameBoyTilemap(uint8_t* hl){
     // CALL(aTradeAnim_CopyBoxFromDEtoHL);
     TradeAnim_CopyBoxFromDEtoHL(hl, (uint8_t*)de.ptr, 8, 6);
     // RET;
-    FreeAsset(de);
+    FreeAsset(&de);
 }
 
 void TradeAnim_PlaceTrademonStatsOnTubeAnim(uint8_t a){
@@ -984,7 +984,7 @@ void TradeAnim_EnterLinkTube1(void){
     // LD_BC((3 << 8) | 12);
     // CALL(aTradeAnim_CopyBoxFromDEtoHL);
     TradeAnim_CopyBoxFromDEtoHL(coord(8, 2, wram->wTilemap), (uint8_t*)de.ptr, 3, 12);
-    FreeAsset(de);
+    FreeAsset(&de);
     // CALL(aWaitBGMap);
     WaitBGMap();
     // LD_B(SCGB_TRADE_TUBE);

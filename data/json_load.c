@@ -73,7 +73,7 @@ void JSONLoadMarts(void) {
         Marts[res.a] = mart;
     }
     free(root);
-    FreeAsset(a);
+    FreeAsset(&a);
 }
 
 void JSONDestroyMarts(void){
@@ -146,7 +146,7 @@ static void JSONLoadWildGrassEncounterTable(struct WildGrassMons** table, const 
     }
     (*table)[root_object->length].mapGroup = (uint8_t)-1;
     (*table)[root_object->length].mapNumber = (uint8_t)-1;
-    FreeAsset(a);
+    FreeAsset(&a);
     free(root);
 }
 
@@ -197,7 +197,7 @@ static void JSONLoadWildWaterEncounterTable(struct WildWaterMons** table, const 
     }
     (*table)[root_object->length].mapGroup = (uint8_t)-1;
     (*table)[root_object->length].mapNumber = (uint8_t)-1;
-    FreeAsset(a);
+    FreeAsset(&a);
     free(root);
 }
 
@@ -341,7 +341,7 @@ void JSONLoadPokemonBaseStats(struct BaseData* data) {
         i++;
         array_it = array_it->next;
     }
-    FreeAsset(a);
+    FreeAsset(&a);
     free(root);
 }
 
@@ -402,7 +402,7 @@ void JSONLoadMoveData(void) {
         }
     }
     free(root);
-    FreeAsset(a);
+    FreeAsset(&a);
 }
 
 void JSONLoadTables(void) {

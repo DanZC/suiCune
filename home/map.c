@@ -681,9 +681,7 @@ void CopyMapAttributes(const struct MapAttr* attr){
     // wram->wMapBlocksPointer = *(uint16_t*)AbsGBROMBankAddrToRAMAddr(wram->wMapAttributesBank, wram->wMapAttributesPointer + 4);
     wram->wMapBlocksPointer = (blocks_ptr < 0x4000)? blocks_ptr: (blocks_ptr & 0x3fff) | 0x4000;
     gMapBlocksPath = attr->blocksPath;
-    if(gMapBlocks.ptr != NULL) {
-        FreeAsset(gMapBlocks);
-    }
+    FreeAssetIfLoaded(&gMapBlocks);
     gMapBlocks = LoadAsset(gMapBlocksPath);
     // wMapScriptsBank:: db
     uint32_t scripts_ptr = GetGBMapScriptsPointer(gCurMapData.mapGroup, gCurMapData.mapNumber);
@@ -1261,7 +1259,7 @@ void FillMapConnections(void){
         hram.hConnectedMapWidth = gMapConnections[NORTH_F].connectedMapWidth;
         // CALL(aFillNorthConnectionStrip);
         FillNorthConnectionStrip(de, hl);
-        FreeAsset(a);
+        FreeAsset(&a);
     }
 
 // South:
@@ -1293,7 +1291,7 @@ void FillMapConnections(void){
         hram.hConnectedMapWidth = gMapConnections[SOUTH_F].connectedMapWidth;
         // CALL(aFillSouthConnectionStrip);
         FillSouthConnectionStrip(de, hl);
-        FreeAsset(a);
+        FreeAsset(&a);
     }
 
 // West:
@@ -1325,7 +1323,7 @@ void FillMapConnections(void){
         hram.hConnectionStripLength = gMapConnections[WEST_F].connectedMapWidth;
         // CALL(aFillWestConnectionStrip);
         FillWestConnectionStrip(de, hl, b);
-        FreeAsset(a);
+        FreeAsset(&a);
     }
 
 // East:
@@ -1357,7 +1355,7 @@ void FillMapConnections(void){
         hram.hConnectionStripLength = gMapConnections[EAST_F].connectedMapWidth;
         // CALL(aFillEastConnectionStrip);
         FillEastConnectionStrip(de, hl, b);
-        FreeAsset(a);
+        FreeAsset(&a);
     }
 
 // Done:
@@ -3245,8 +3243,7 @@ void LoadMapTileset_GB(void){
 void LoadMapTileset(void){
     LoadMapTileset_GB();
     gTilesetPointer = &Tilesets[wram->wMapTileset];
-    if(gTilesetBlocks.ptr != NULL)
-        FreeAsset(gTilesetBlocks);
+    FreeAssetIfLoaded(&gTilesetBlocks);
     gTilesetBlocks = LoadAsset(gTilesetPointer->metaPath);
     gTilesetAnim = gTilesetPointer->anim;
 }
