@@ -137,6 +137,9 @@
     //      As a consequence, the enemy trainer's dialog will
     //      always be sampled from the female array.
     #define BUGFIX_BATTLE_TOWER_DIALOGUE 1
+
+    // BUG: Clair can give the Dragonbreath TM twice, because her event is never unset properly.
+    #define BUGFIX_CLAIR_DUPLICATE_TM_DRAGONBREATH 1
 #else
     #define BUGFIX_HP_BAR_LONG_ANIM 1
     #define BUGFIX_SHORT_CALC_PIXEL_FRAME 1

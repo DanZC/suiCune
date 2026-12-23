@@ -7,14 +7,14 @@ const Script_fn_t DragonsDen1F_SceneScripts[] = {
 };
 
 const struct MapCallback DragonsDen1F_MapCallbacks[] = {
-    0,
+    map_callback(MAPCALLBACK_NEWMAP, DragonsDen1F_UnsetClairScene),
 };
 
 const struct MapScripts DragonsDen1F_MapScripts = {
     .scene_script_count = 0, // lengthof(DragonsDen1F_SceneScripts),
     .scene_scripts = DragonsDen1F_SceneScripts,
 
-    .callback_count = 0, // lengthof(DragonsDen1F_MapCallbacks),
+    .callback_count = lengthof(DragonsDen1F_MapCallbacks),
     .callbacks = DragonsDen1F_MapCallbacks,
 };
 
@@ -52,5 +52,14 @@ const struct MapEvents DragonsDen1F_MapEvents = {
 };
 
 //// CODE
+
+bool DragonsDen1F_UnsetClairScene(script_s* s) {
+    SCRIPT_BEGIN
+#if BUGFIX_CLAIR_DUPLICATE_TM_DRAGONBREATH
+    setmapscene(DRAGONS_DEN_B1F, SCENE_DRAGONSDENB1F_NOTHING)
+#endif // BUGFIX_CLAIR_DUPLICATE_TM_DRAGONBREATH
+    s_endcallback
+    SCRIPT_END
+}
 
     //db(0, 0) // filler
